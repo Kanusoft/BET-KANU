@@ -306,75 +306,75 @@
                                         {
                                             <div class="collab-preview-project-long-desc">@work.LongDescription</div>
                                         }
-                                    </div>
 
-                                    @if (work.ContentType.HasValue && work.ContentId.HasValue)
-                                    {
-                                        var contentTitle = string.IsNullOrWhiteSpace(work.ContentTitle)
-                                            ? (work.ContentType == CollaborationContentType.Product
-                                                ? $"Product #{work.ContentId.Value}"
-                                                : $"Book #{work.ContentId.Value}")
-                                            : work.ContentTitle;
-                                        var contentLabel = string.IsNullOrWhiteSpace(work.ContentGroup)
-                                            ? "Associated Content"
-                                            : work.ContentGroup;
-                                        var hasContentUrl = !string.IsNullOrWhiteSpace(work.ContentUrl) && work.ContentUrl != "#";
-                                        <div class="collab-preview-project-book-col">
-                                            @if (hasContentUrl)
-                                            {
-                                                <a href="@work.ContentUrl" target="_blank" rel="noopener noreferrer" class="collab-preview-linked-book is-link">
-                                                    <div class="collab-preview-linked-book-cover">
-                                                        @if (!string.IsNullOrWhiteSpace(work.ContentImageUrl))
-                                                        {
-                                                            <img src="@work.ContentImageUrl" alt="@contentTitle" loading="lazy" />
-                                                        }
-                                                        else
-                                                        {
-                                                            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-                                                        }
-                                                    </div>
-                                                    <div class="collab-preview-linked-book-info">
-                                                        <div class="collab-preview-linked-book-eyebrow">
-                                                            <span><i class="fa-solid fa-link" aria-hidden="true"></i> @contentLabel</span>
-                                                            @if (!string.IsNullOrWhiteSpace(work.ContentSubtitle))
+                                        @if (work.ContentType.HasValue && work.ContentId.HasValue)
+                                        {
+                                            var contentTitle = string.IsNullOrWhiteSpace(work.ContentTitle)
+                                                ? (work.ContentType == CollaborationContentType.Product
+                                                    ? $"Product #{work.ContentId.Value}"
+                                                    : $"Book #{work.ContentId.Value}")
+                                                : work.ContentTitle;
+                                            var contentLabel = string.IsNullOrWhiteSpace(work.ContentGroup)
+                                                ? "Associated Content"
+                                                : work.ContentGroup;
+                                            var hasContentUrl = !string.IsNullOrWhiteSpace(work.ContentUrl) && work.ContentUrl != "#";
+                                            <div class="collab-preview-project-book-col">
+                                                @if (hasContentUrl)
+                                                {
+                                                    <a href="@work.ContentUrl" target="_blank" rel="noopener noreferrer" class="collab-preview-linked-book is-link">
+                                                        <div class="collab-preview-linked-book-cover">
+                                                            @if (!string.IsNullOrWhiteSpace(work.ContentImageUrl))
                                                             {
-                                                                <span class="collab-preview-linked-book-dialect">@work.ContentSubtitle</span>
+                                                                <img src="@work.ContentImageUrl" alt="@contentTitle" loading="lazy" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
                                                             }
                                                         </div>
-                                                        <div class="collab-preview-linked-book-title" title="@contentTitle">@contentTitle</div>
-                                                    </div>
-                                                    <span class="collab-preview-linked-book-arrow" aria-hidden="true">
-                                                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                                                    </span>
-                                                </a>
-                                            }
-                                            else
-                                            {
-                                                <div class="collab-preview-linked-book">
-                                                    <div class="collab-preview-linked-book-cover">
-                                                        @if (!string.IsNullOrWhiteSpace(work.ContentImageUrl))
-                                                        {
-                                                            <img src="@work.ContentImageUrl" alt="@contentTitle" loading="lazy" />
-                                                        }
-                                                        else
-                                                        {
-                                                            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-                                                        }
-                                                    </div>
-                                                    <div class="collab-preview-linked-book-info">
-                                                        <div class="collab-preview-linked-book-eyebrow">
-                                                            <span><i class="fa-solid fa-link" aria-hidden="true"></i> @contentLabel</span>
-                                                            @if (!string.IsNullOrWhiteSpace(work.ContentSubtitle))
+                                                        <div class="collab-preview-linked-book-info">
+                                                            <div class="collab-preview-linked-book-eyebrow">
+                                                                <span><i class="fa-solid fa-link" aria-hidden="true"></i> @contentLabel</span>
+                                                                @if (!string.IsNullOrWhiteSpace(work.ContentSubtitle))
+                                                                {
+                                                                    <span class="collab-preview-linked-book-dialect">@work.ContentSubtitle</span>
+                                                                }
+                                                            </div>
+                                                            <div class="collab-preview-linked-book-title" title="@contentTitle">@contentTitle</div>
+                                                        </div>
+                                                        <span class="collab-preview-linked-book-arrow" aria-hidden="true">
+                                                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                                        </span>
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <div class="collab-preview-linked-book">
+                                                        <div class="collab-preview-linked-book-cover">
+                                                            @if (!string.IsNullOrWhiteSpace(work.ContentImageUrl))
                                                             {
-                                                                <span class="collab-preview-linked-book-dialect">@work.ContentSubtitle</span>
+                                                                <img src="@work.ContentImageUrl" alt="@contentTitle" loading="lazy" />
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
                                                             }
                                                         </div>
-                                                        <div class="collab-preview-linked-book-title" title="@contentTitle">@contentTitle</div>
+                                                        <div class="collab-preview-linked-book-info">
+                                                            <div class="collab-preview-linked-book-eyebrow">
+                                                                <span><i class="fa-solid fa-link" aria-hidden="true"></i> @contentLabel</span>
+                                                                @if (!string.IsNullOrWhiteSpace(work.ContentSubtitle))
+                                                                {
+                                                                    <span class="collab-preview-linked-book-dialect">@work.ContentSubtitle</span>
+                                                                }
+                                                            </div>
+                                                            <div class="collab-preview-linked-book-title" title="@contentTitle">@contentTitle</div>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                            }
-                                        </div>
-                                    }
+                                                }
+                                            </div>
+                                        }
+                                    </div>
                                 </div>
 
                                 @if (activeWorkMedia.Count > 0)

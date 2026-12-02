@@ -1107,11 +1107,11 @@ body.modal-open .collab-modal.modal,
     gap: 10px;
 }
 
-/* Linked Book Feature Column inside Project Header */
+/* Linked Book/Product Card under Project Descriptions */
 .collab-preview-project-book-col {
-    width: 270px;
-    flex-shrink: 0;
-    align-self: center;
+    margin-top: 14px;
+    width: 100%;
+    max-width: 360px;
 }
 
 .collab-preview-linked-book {
@@ -1656,7 +1656,7 @@ body.modal-open .collab-preview-lightbox.modal,
     }
 
     .collab-preview-project-book-col {
-        width: 100%;
+        max-width: 100%;
     }
 }
 
