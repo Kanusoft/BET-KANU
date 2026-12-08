@@ -1,14 +1,14 @@
 @model BetKanu.Models.ViewModels.MagazineArticles.MagazineArticleFormViewModel
 <!-- file Uploads -->
 <link href="~/plugins/fileuploads/css/dropify.css" rel="stylesheet" type="text/css" />
-
 <link rel="stylesheet" href="~/css/dashboard.css">
+<link rel="stylesheet" href="~/css/admin-common.css" asp-append-version="true">
 
 @{
     ViewBag.Title = "Create Article";
 }
 
-<div id="wrapper">
+<div id="wrapper" class="bk-admin">
     <section class="bg-grey-500 promo">
         <div class="container">
             <h1 style="color:white">&nbsp;Create Article — @Model.MagazineTitle</h1>
@@ -17,6 +17,15 @@
 
     <section>
         <div class="container py-4">
+            <nav aria-label="breadcrumb" class="bk-breadcrumb-nav mb-4">
+                <ol class="breadcrumb bk-breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Manger")">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Index">Magazine Management</a></li>
+                    <li class="breadcrumb-item"><a asp-action="Articles" asp-route-magazineId="@Model.MagazineId">@Model.MagazineTitle &mdash; Articles</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Create Article</li>
+                </ol>
+            </nav>
+
             <div class="col-12">
                 <form id="articleForm"
                       class="card"

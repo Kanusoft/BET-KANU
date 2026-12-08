@@ -1,8 +1,21 @@
 ﻿@model ProductVM
 <link rel="stylesheet" href="~/css/dashboard.css">
+<link rel="stylesheet" href="~/css/manger-list.css" asp-append-version="true">
 
 @{
     ViewBag.Title = "Products List";
+    var selectedCategory = Context.Request.Query["Select"].ToString();
+    var selectedCategoryLabel = selectedCategory switch
+    {
+        "Books" => "Books",
+        "Songs" => "Songs",
+        "CartoonSeries" => "Cartoon Series",
+        "Software" => "Software",
+        _ => "All Categories"
+    };
+    var hasCategoryFilter = !string.IsNullOrEmpty(selectedCategory);
+    var productCount = Model?.products?.Count ?? 0;
+    var salesCount = Model?.Shops?.Count ?? 0;
 }
 <div id="wrapper">
     <section class="bg-success promo">
@@ -27,76 +40,203 @@
                     @Html.Raw(TempData["AlertMessage"]) <i class="fa fa-check"></i>
                 </div>
             }
-            <div class="col-md-12 create">
-
-                <div class="btn-list">
-                    <div class="d-flex" style="justify-content: space-between;">
-               
-                        <div class="btn-list sorting clearfix center-grid">
-                            <div class="radio_wrap btn btn-success" style="margin-right:10px" data-radio="radio_1">
-
-                                <span class="radio_mark">
-                                    Product
-                                </span>
-                            </div>
-                            <div class="radio_wrap btn btn-success" data-radio="radio_2">
-                                <span class="radio_mark">
-                                    Sales Item
-                                </span>
-                            </div>
-                        </div>
-                    </div>
+            <div class="manger-filter-bar">
+                <div class="manger-segmented-filter" role="tablist" aria-label="List view filter">
+                    <button type="button" class="radio_wrap manger-filter-tab active" role="tab" aria-selected="true" data-radio="radio_1">
+                        <i class="fa-solid fa-layer-group manger-tab-icon" aria-hidden="true"></i>
+                        <span class="radio_mark">Product</span>
+                        <span class="manger-tab-badge">@productCount</span>
+                    </button>
+                    <button type="button" class="radio_wrap manger-filter-tab" role="tab" aria-selected="false" data-radio="radio_2">
+                        <i class="fa-solid fa-tags manger-tab-icon" aria-hidden="true"></i>
+                        <span class="radio_mark">Sales Item</span>
+                        <span class="manger-tab-badge">@salesCount</span>
+                    </button>
                 </div>
-    
             </div>
 
             <div class="card">
 
                 <div class="content">
                     <div class="radio_content radio_1">
-                        <div class="card-header">
-                            <div class="btn-list">
-                                <div class="d-flex" style="justify-content: space-between;">
-                                    <div class="d-flex">
-
-                                        <div class="dropdown me-3">
-                                            <button class="btn btn-Create dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                                Create New Product
-                                            </button>
-                                            <ul class="dropdown-menu">
-                                                <li> <a class="dropdown-item" asp-action="CreateSong" type="button"> Create New Song <i class="fa-solid fa-plus"></i></a></li>
-                                                <li><a class="dropdown-item" asp-action="CreateBook" type="button"> Create New Book <i class="fa-solid fa-plus"></i></a></li>
-                                                <li> <a class="dropdown-item" asp-action="CreateSoftware" type="button"> Create New Software <i class="fa-solid fa-plus"></i></a></li>
-                                                <li><a class="dropdown-item" asp-controller="Cartoon" asp-action="CreateCartoonSeries" type="button">Create new Cartoon-Series <i class="fa-solid fa-plus"></i></a></li>
-                                                <li><a class="dropdown-item" asp-action="CreateCollection" type="button">Create new Collection <i class="fa-solid fa-plus"></i></a></li>
-                                                <li><a class="dropdown-item" asp-controller="MagazineManager" asp-action="Index" type="button">Magazines<i class="fa-solid fa-plus"></i></a></li>
-                                                <li>
-                                                    <a class="dropdown-item" href="/admin/supporters">
-                                                        Manage Supporters
-                                                        <i class="fa-solid fa-users"></i>
-                                                    </a>
-                                                </li>
-                                                <li>
-                                                    <a class="dropdown-item" href="/admin/partners-contributors">
-                                                        Partners &amp; Contributors
-                                                        <i class="fa-solid fa-handshake"></i>
-                                                    </a>
-                                                </li>
-                                                @* <li><a class="dropdown-item" asp-controller="Cartoon" asp-action="CreateEpisode" type="button">Create new Cartoon Episode <i class="fa-solid fa-plus"></i></a></li>*@
-                                                <li><a class="dropdown-item" asp-action="AddSale" type="button">Create Sale Product <i class="fa-solid fa-plus"></i></a></li>
-                                                <li class="divider"></li>
-                                            </ul>
-                                        </div>
-                                        <div class="dropdown">
-                                            <button href="#" class="btn btn-Create dropdown-toggle" id="dropdown-menu" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fa fa-pencil"></i> </button>
-                                            <ul class="dropdown-menu">
-                                                <li><a class="dropdown-item" href="@Url.Action("Index","Manger",new{Select = "Books"})">Books</a></li>
-                                                <li><a class="dropdown-item" href="@Url.Action("Index","Manger",new{Select = "Songs"})">Songs</a></li>
-                                                <li><a class="dropdown-item" href="@Url.Action("Index","Manger",new{Select = "CartoonSeries"})">Cartoon Series</a></li>
-                                                <li><a class="dropdown-item" href="@Url.Action("Index","Manger",new{Select = "Software"})">Software</a></li>
-                                            </ul>
-                                        </div>
+                        <div class="card-header manger-card-header">
+                            <div class="manger-toolbar">
+                                <div class="manger-toolbar-actions">
+                                    <div class="dropdown">
+                                        <button class="manger-btn-create dropdown-toggle" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                            <span class="manger-btn-plus" aria-hidden="true"><i class="fa-solid fa-plus"></i></span>
+                                            <span>Create New Product</span>
+                                            <i class="fa-solid fa-chevron-down manger-chevron" aria-hidden="true"></i>
+                                        </button>
+                                        <ul class="dropdown-menu manger-dropdown-menu manger-create-menu">
+                                            <li class="manger-menu-label">New Content</li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" asp-action="CreateSong">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
+                                                        <span>Create New Song</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" asp-action="CreateBook">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                                                        <span>Create New Book</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" asp-action="CreateSoftware">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                                                        <span>Create New Software</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" asp-controller="Cartoon" asp-action="CreateCartoonSeries">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+                                                        <span>Create New Cartoon-Series</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" asp-action="CreateCollection">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span>
+                                                        <span>Create New Collection</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" asp-controller="MagazineManager" asp-action="Index">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-newspaper" aria-hidden="true"></i></span>
+                                                        <span>Magazines</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            <li class="manger-menu-divider" role="separator"></li>
+                                            <li class="manger-menu-label">Management &amp; Shop</li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" href="/admin/supporters">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                                                        <span>Manage Supporters</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" href="/admin/partners-contributors">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-handshake" aria-hidden="true"></i></span>
+                                                        <span>Partners &amp; Contributors</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                            @* <li><a class="dropdown-item" asp-controller="Cartoon" asp-action="CreateEpisode" type="button">Create new Cartoon Episode <i class="fa-solid fa-plus"></i></a></li>*@
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item" asp-action="AddSale">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
+                                                        <span>Create Sale Product</span>
+                                                    </span>
+                                                    <span class="manger-item-trailing"><i class="fa-solid fa-plus" aria-hidden="true"></i></span>
+                                                </a>
+                                            </li>
+                                        </ul>
                                     </div>
+
+                                    <div class="dropdown">
+                                        <button class="manger-btn-filter dropdown-toggle @(hasCategoryFilter ? "is-filtered" : "")" id="dropdown-menu" type="button" data-bs-toggle="dropdown" data-bs-display="static" aria-expanded="false">
+                                            <i class="fa-solid fa-filter manger-filter-icon" aria-hidden="true"></i>
+                                            <span class="manger-filter-prefix">Category:</span>
+                                            <span class="manger-filter-value">@selectedCategoryLabel</span>
+                                            <i class="fa-solid fa-chevron-down manger-chevron" aria-hidden="true"></i>
+                                        </button>
+                                        <ul class="dropdown-menu manger-dropdown-menu manger-category-menu" aria-labelledby="dropdown-menu">
+                                            <li class="manger-menu-label">Filter by Category</li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item @(!hasCategoryFilter ? "active" : "")" href="@Url.Action("Index", "Manger")">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-border-all" aria-hidden="true"></i></span>
+                                                        <span>All Categories</span>
+                                                    </span>
+                                                    @if (!hasCategoryFilter)
+                                                    {
+                                                        <span class="manger-item-trailing"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                                                    }
+                                                </a>
+                                            </li>
+                                            <li class="manger-menu-divider" role="separator"></li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item @(selectedCategory == "Books" ? "active" : "")" href="@Url.Action("Index", "Manger", new { Select = "Books" })">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-book" aria-hidden="true"></i></span>
+                                                        <span>Books</span>
+                                                    </span>
+                                                    @if (selectedCategory == "Books")
+                                                    {
+                                                        <span class="manger-item-trailing"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                                                    }
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item @(selectedCategory == "Songs" ? "active" : "")" href="@Url.Action("Index", "Manger", new { Select = "Songs" })">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-music" aria-hidden="true"></i></span>
+                                                        <span>Songs</span>
+                                                    </span>
+                                                    @if (selectedCategory == "Songs")
+                                                    {
+                                                        <span class="manger-item-trailing"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                                                    }
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item @(selectedCategory == "CartoonSeries" ? "active" : "")" href="@Url.Action("Index", "Manger", new { Select = "CartoonSeries" })">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+                                                        <span>Cartoon Series</span>
+                                                    </span>
+                                                    @if (selectedCategory == "CartoonSeries")
+                                                    {
+                                                        <span class="manger-item-trailing"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                                                    }
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item manger-dropdown-item @(selectedCategory == "Software" ? "active" : "")" href="@Url.Action("Index", "Manger", new { Select = "Software" })">
+                                                    <span class="manger-item-main">
+                                                        <span class="manger-item-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></span>
+                                                        <span>Software</span>
+                                                    </span>
+                                                    @if (selectedCategory == "Software")
+                                                    {
+                                                        <span class="manger-item-trailing"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+                                                    }
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+
+                                    @if (hasCategoryFilter)
+                                    {
+                                        <a class="manger-filter-clear" href="@Url.Action("Index", "Manger")" title="Clear category filter">
+                                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                            <span>Clear</span>
+                                        </a>
+                                    }
                                 </div>
                             </div>
                         </div>
@@ -292,12 +432,44 @@
             $(".content .radio_content").hide();
             $(".content .radio_content:first-child").show();
 
-            /* when any radio element is clicked, Get the attribute value of that clicked radio element and show the radio_content div element which matches the attribute value and hide the remaining tab content div elements */
+            /* switch between Product and Sales Item tabs and update active styling */
             $(".radio_wrap").click(function () {
                 var current_raido = $(this).attr("data-radio");
+                $(".radio_wrap").removeClass("active").attr("aria-selected", "false");
+                $(this).addClass("active").attr("aria-selected", "true");
                 $(".content .radio_content").hide();
                 $("." + current_raido).show();
-            })
+
+                if ($.fn.DataTable) {
+                    $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+                }
+            });
+
+            /* Fallback dropdown handler if Popper CDN fails to load */
+            if (typeof Popper === "undefined") {
+                $(".manger-toolbar [data-bs-toggle='dropdown']").on("click", function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var $btn = $(this);
+                    var $menu = $btn.siblings(".dropdown-menu");
+                    var isOpen = $menu.hasClass("show");
+
+                    $(".manger-toolbar .dropdown-menu.show").removeClass("show");
+                    $(".manger-toolbar [data-bs-toggle='dropdown']").removeClass("show").attr("aria-expanded", "false");
+
+                    if (!isOpen) {
+                        $menu.addClass("show");
+                        $btn.addClass("show").attr("aria-expanded", "true");
+                    }
+                });
+
+                $(document).on("click", function (e) {
+                    if (!$(e.target).closest(".manger-toolbar .dropdown").length) {
+                        $(".manger-toolbar .dropdown-menu.show").removeClass("show");
+                        $(".manger-toolbar [data-bs-toggle='dropdown']").removeClass("show").attr("aria-expanded", "false");
+                    }
+                });
+            }
         });
     </script>
     <!--End Filter -->

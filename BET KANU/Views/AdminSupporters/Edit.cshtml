@@ -1,13 +1,14 @@
 @model SupporterFormViewModel
 @using BET_KANU.Models
 <link rel="stylesheet" href="~/css/dashboard.css">
+<link rel="stylesheet" href="~/css/admin-common.css" asp-append-version="true">
 
 @{
     var isEdit = Model.Id.HasValue;
     ViewBag.Title = isEdit ? "Edit Supporter" : "Add Supporter";
 }
 
-<div id="wrapper">
+<div id="wrapper" class="bk-admin">
     <section class="bg-grey-500 promo">
         <div class="container">
             <h1 style="color:white">&nbsp;@ViewBag.Title</h1>
@@ -16,7 +17,15 @@
 
     <section>
         <div class="container py-4">
-            <p class="text-muted mb-4">
+            <nav aria-label="breadcrumb" class="bk-breadcrumb-nav mb-3">
+                <ol class="breadcrumb bk-breadcrumb">
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Manger")">Dashboard</a></li>
+                    <li class="breadcrumb-item"><a href="@Url.Action("Index", "AdminSupporters")">Supporters Management</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@ViewBag.Title</li>
+                </ol>
+            </nav>
+
+            <p class="bk-intro-text mb-4">
                 <i class="fa-solid fa-circle-info me-1" aria-hidden="true"></i>
                 Add the name exactly as it should appear on the public BET KANU Supporters page. New supporters require a recognition year.
                 Use “historical year unknown” only when editing legacy records.

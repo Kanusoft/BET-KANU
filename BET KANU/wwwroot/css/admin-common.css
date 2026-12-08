@@ -1,0 +1,481 @@
+/* ==========================================================================
+   BET KANU Admin Common UI Styles (Breadcrumbs, Dark Cards, Tables, Forms)
+   Aligned with Partners & Contributors admin design
+   ========================================================================== */
+
+/* 1. Neutralize theme.css global `nav { float: left; display: inline-block; }` */
+.bk-admin nav.bk-breadcrumb-nav {
+    display: block !important;
+    float: none !important;
+    clear: both;
+    width: 100%;
+    padding: 0;
+}
+
+.bk-admin nav .bk-breadcrumb {
+    display: flex !important;
+    flex-wrap: wrap;
+    float: none !important;
+    background-color: #f1f5f9 !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 6px !important;
+    padding: 0.65rem 1rem !important;
+    margin: 0 !important;
+    align-items: center;
+    list-style: none;
+}
+
+.bk-admin nav .bk-breadcrumb li {
+    float: none !important;
+    display: inline-flex;
+    align-items: center;
+}
+
+.bk-admin .bk-breadcrumb .breadcrumb-item,
+.bk-admin .bk-breadcrumb .breadcrumb-item a {
+    font-size: 0.9rem !important;
+    font-weight: 500;
+    line-height: 1.4;
+    text-decoration: none !important;
+}
+
+.bk-admin .bk-breadcrumb .breadcrumb-item a {
+    color: #0d5487 !important;
+    transition: color 0.15s ease;
+}
+
+.bk-admin .bk-breadcrumb .breadcrumb-item a:hover {
+    color: #9f78ff !important;
+    text-decoration: underline !important;
+}
+
+.bk-admin .bk-breadcrumb .breadcrumb-item.active {
+    color: #475569 !important;
+    font-weight: 600;
+}
+
+.bk-admin .bk-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    content: "/" !important;
+    font-family: inherit !important;
+    color: #94a3b8 !important;
+    padding: 0 0.55rem !important;
+    font-size: 0.9rem !important;
+    float: none !important;
+}
+
+/* 2. Page Intro Text & Top Action Buttons */
+.bk-admin .bk-intro-text {
+    color: #5b6780 !important;
+    font-size: 0.95rem;
+}
+
+.bk-admin .btn.btn-Create {
+    background-color: #3a4258 !important;
+    color: #ffffff !important;
+    border: 1px solid #7984a0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-weight: 500;
+    min-height: 40px;
+}
+
+.bk-admin .btn.btn-Create:hover,
+.bk-admin .btn.btn-Create:focus {
+    background-color: #4e5978 !important;
+    border-color: #00a0cc !important;
+    color: #ffffff !important;
+}
+
+.bk-admin .btn.btn-save-primary {
+    background: linear-gradient(135deg, #27ae60 0%, #1e9952 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    min-height: 42px;
+    box-shadow: 0 3px 10px rgba(39, 174, 96, 0.25);
+}
+
+.bk-admin .btn.btn-save-primary:hover,
+.bk-admin .btn.btn-save-primary:focus {
+    background: linear-gradient(135deg, #219653 0%, #188344 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 14px rgba(39, 174, 96, 0.35);
+}
+
+.bk-admin .btn i {
+    margin-right: 0;
+}
+
+/* 3. Dark Cards & Headers */
+.bk-admin .card {
+    background-color: #3e4966 !important;
+    border: 1px solid rgba(255, 255, 255, 0.06) !important;
+    border-radius: 8px;
+    color: #e2e8f0;
+}
+
+.bk-admin .card .card {
+    background-color: #36405a !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: none;
+}
+
+.bk-admin .card-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background-color: transparent !important;
+    min-height: auto !important;
+    padding: 1rem 1.5rem !important;
+}
+
+.bk-admin .card-title {
+    color: #ffffff !important;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0 !important;
+}
+
+.bk-admin .card-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(15, 23, 42, 0.12) !important;
+    padding: 1rem 1.5rem !important;
+}
+
+.bk-admin .card .text-muted {
+    color: #9aa5c4 !important;
+}
+
+.bk-admin .card .form-text {
+    color: #94a3b8 !important;
+    font-size: 0.82rem;
+    margin-top: 0.35rem;
+}
+
+.bk-admin .card .text-danger {
+    color: #ff6b6b !important;
+}
+
+/* 4. Tables Inside Dark Cards (eliminates stray white top border & improves legibility) */
+.bk-admin .card .table {
+    color: #e2e8f0 !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    margin-bottom: 0;
+}
+
+.bk-admin .card .table > :not(caption) > * > *,
+.bk-admin .card .table th,
+.bk-admin .card .table td,
+.bk-admin .card .table thead th {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    vertical-align: middle !important;
+}
+
+.bk-admin .card .table thead th {
+    color: #ffffff !important;
+    background-color: rgba(15, 23, 42, 0.18) !important;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom-width: 1px !important;
+    padding: 0.85rem 0.9rem;
+}
+
+.bk-admin .card .table tbody td {
+    color: #e2e8f0 !important;
+    padding: 0.85rem 0.9rem;
+}
+
+.bk-admin .card .table td .fw-semibold {
+    color: #ffffff;
+}
+
+.bk-admin .card .table td small.text-muted {
+    color: #9aa5c4 !important;
+    display: block;
+    margin-top: 2px;
+}
+
+/* Form-table layout in product creation views */
+.bk-admin .bk-details-table td:first-child {
+    width: 240px;
+    font-weight: 600;
+    background-color: rgba(15, 23, 42, 0.1);
+}
+
+@media (max-width: 767.98px) {
+    .bk-admin .bk-details-table td:first-child {
+        width: 38%;
+    }
+}
+
+/* Cover & Banner Thumbnails */
+.bk-admin .magazine-cover-thumb,
+.bk-admin .article-banner-thumb {
+    width: 132px;
+    height: 68px;
+    object-fit: cover;
+    border-radius: 6px;
+    background-color: #262e42;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: block;
+}
+
+.bk-admin .magazine-cover-placeholder,
+.bk-admin .article-banner-placeholder {
+    width: 132px !important;
+    height: 68px !important;
+    border-radius: 6px;
+    background-color: #2d3448 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #8f98c1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem !important;
+}
+
+.bk-admin .bk-table-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+@media (max-width: 991.98px) {
+    .bk-admin .bk-table-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* 5. Form Controls, Selects, Checkboxes & File Inputs Inside Dark Cards */
+.bk-admin .card label,
+.bk-admin .card .control-label,
+.bk-admin .card .form-label {
+    color: #ffffff !important;
+    margin: 0 0 0.45rem 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.bk-admin .bk-details-table td label,
+.bk-admin .bk-details-table td .control-label {
+    margin-bottom: 0 !important;
+}
+
+.bk-admin .card .form-group {
+    margin-bottom: 1rem;
+}
+
+.bk-admin .card .form-control,
+.bk-admin .card .form-select,
+.bk-admin .card .custom-select {
+    color: #f1f5f9 !important;
+    background-color: #424b65 !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 5px !important;
+    min-height: 42px;
+    height: 42px;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.bk-admin .card select.form-select,
+.bk-admin .card select.custom-select,
+.bk-admin .card select.form-control {
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 14px 10px !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.bk-admin .card select option {
+    background-color: #3e4966;
+    color: #ffffff;
+}
+
+.bk-admin .card textarea.form-control {
+    height: auto !important;
+    min-height: 110px;
+}
+
+.bk-admin .card .form-control::placeholder {
+    color: #8f98c1 !important;
+    opacity: 1;
+}
+
+.bk-admin .card .form-control:focus,
+.bk-admin .card .form-select:focus,
+.bk-admin .card .custom-select:focus {
+    color: #ffffff !important;
+    background-color: #48526e !important;
+    border-color: #4eceb2 !important;
+    box-shadow: 0 0 0 2px rgba(78, 206, 178, 0.2) !important;
+    outline: 0;
+}
+
+.bk-admin .card input[type="file"].form-control {
+    height: auto !important;
+    min-height: 42px;
+    padding: 0.4rem 0.65rem !important;
+    color: #cbd5e1 !important;
+}
+
+.bk-admin .card input[type="file"].form-control::file-selector-button {
+    background-color: #323b52;
+    color: #ffffff;
+    border: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0.42rem 0.9rem;
+    margin: -0.4rem 0.75rem -0.4rem -0.65rem;
+    border-radius: 4px 0 0 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.bk-admin .card input[type="file"].form-control::file-selector-button:hover {
+    background-color: #4e5978;
+}
+
+/* Checkboxes & Switches */
+.bk-admin .bk-checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.85rem;
+    background: rgba(15, 23, 42, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+    margin-top: 0.25rem;
+}
+
+.bk-admin .bk-checkbox-field input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #27ae60;
+    cursor: pointer;
+    margin: 0;
+}
+
+.bk-admin .bk-checkbox-field label {
+    margin: 0 !important;
+    cursor: pointer;
+}
+
+/* Dropify Dark Theme */
+.bk-admin .dropify-wrapper {
+    background-color: #424b65 !important;
+    border: 1px dashed rgba(255, 255, 255, 0.22) !important;
+    border-radius: 6px !important;
+    color: #cbd5e1 !important;
+}
+
+.bk-admin .dropify-wrapper .dropify-message p {
+    color: #cbd5e1 !important;
+    font-size: 13.5px !important;
+}
+
+.bk-admin .dropify-wrapper:hover {
+    background-image: linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.04) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.04) 50%,
+        rgba(255, 255, 255, 0.04) 75%,
+        transparent 75%,
+        transparent
+    ) !important;
+}
+
+.bk-admin .dropify-wrapper .dropify-preview {
+    background-color: #363f57 !important;
+}
+
+/* Nav Tabs inside Dark Cards (e.g. Article Form) */
+.bk-admin .nav-tabs {
+    display: flex !important;
+    flex-wrap: wrap;
+    border-bottom: 2px solid #0d5487 !important;
+    gap: 6px;
+}
+
+.bk-admin .nav-tabs .nav-item {
+    margin-bottom: -2px !important;
+    float: none !important;
+}
+
+.bk-admin .nav-tabs .nav-link {
+    color: #cbd5e1 !important;
+    background-color: #424b65 !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-bottom: 2px solid #0d5487 !important;
+    border-radius: 6px 6px 0 0 !important;
+    padding: 0.6rem 1.15rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.bk-admin .nav-tabs .nav-link:hover {
+    color: #ffffff !important;
+    background-color: #4e5978 !important;
+}
+
+.bk-admin .nav-tabs .nav-link.active {
+    color: #ffffff !important;
+    background-color: #0d5487 !important;
+    border-color: #0d5487 !important;
+    font-weight: 600 !important;
+}
+
+/* Filter Actions alignment */
+.bk-admin .bk-filter-actions .btn {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Collapsible Malouli section in Song forms */
+.bk-admin .toggle-hidden-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0.85rem 1rem !important;
+    padding: 0.55rem 1rem !important;
+    background-color: #424b65 !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 6px !important;
+    font-size: 0.875rem !important;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.bk-admin .toggle-hidden-btn:hover {
+    background-color: #4e5978 !important;
+    border-color: #52baff !important;
+    color: #ffffff !important;
+}
+
+.bk-admin .comment-text {
+    padding: 0 !important;
+    margin: 0 !important;
+    letter-spacing: normal !important;
+    font-size: inherit !important;
+}

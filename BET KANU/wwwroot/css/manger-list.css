@@ -1,0 +1,488 @@
+/* ==========================================================================
+   Products & Sales List — Scoped Filter Switcher & Dropdown Toolbar Styles
+   ========================================================================== */
+
+/* 1. Product / Sales Item Segmented Filter Bar */
+.manger-filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 1.5rem 0 1.15rem 0;
+}
+
+.manger-segmented-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px;
+    background-color: #eef2f7;
+    border: 1px solid #d8e1ec;
+    border-radius: 12px;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.manger-filter-tab {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 18px !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+    background: transparent;
+    color: #475569 !important;
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    outline: none !important;
+}
+
+.manger-filter-tab:hover {
+    background-color: #ffffff;
+    color: #0d5487 !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.manger-filter-tab:focus-visible {
+    box-shadow: 0 0 0 2px rgba(13, 84, 135, 0.35) !important;
+}
+
+.manger-filter-tab.active {
+    background: linear-gradient(135deg, #27ae60 0%, #1e9952 100%) !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px rgba(39, 174, 96, 0.28);
+}
+
+.manger-filter-tab .manger-tab-icon {
+    font-size: 13.5px;
+    margin: 0 !important;
+    opacity: 0.85;
+}
+
+.manger-filter-tab.active .manger-tab-icon {
+    opacity: 1;
+}
+
+.manger-filter-tab .manger-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1;
+    background-color: #dce4ef;
+    color: #475569;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.manger-filter-tab:hover:not(.active) .manger-tab-badge {
+    background-color: #e2eef8;
+    color: #0d5487;
+}
+
+.manger-filter-tab.active .manger-tab-badge {
+    background-color: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+/* 2. Card Header Toolbar & Dropdown Positioning Fixes */
+.card:has(.manger-card-header),
+.card:has(.manger-card-header) > .content,
+.card:has(.manger-card-header) .radio_content {
+    overflow: visible;
+}
+
+.card-header.manger-card-header {
+    position: relative;
+    z-index: 20;
+    min-height: auto !important;
+    padding: 1.05rem 1.5rem !important;
+    background: rgba(15, 23, 42, 0.16) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-radius: 7px 7px 0 0;
+    overflow: visible !important;
+}
+
+.manger-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.manger-toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Neutralize theme.css .card .card-header i { margin-right: 7px; } & .dropdown:hover .dropdown-toggle { display: block; } */
+.manger-card-header i {
+    margin-right: 0 !important;
+}
+
+.manger-toolbar .dropdown {
+    position: relative !important;
+    display: inline-block;
+}
+
+.manger-toolbar .dropdown-toggle::after {
+    display: none !important;
+}
+
+/* Create New Product Button */
+.manger-toolbar .manger-btn-create,
+.manger-toolbar .dropdown:hover .manger-btn-create {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 9px;
+    height: 40px;
+    padding: 0 15px 0 11px !important;
+    background: #2b3347 !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    border-radius: 8px !important;
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none !important;
+}
+
+.manger-toolbar .manger-btn-create:hover,
+.manger-toolbar .manger-btn-create:focus-visible,
+.manger-toolbar .manger-btn-create.show,
+.manger-toolbar .manger-btn-create[aria-expanded="true"] {
+    background: #232a3b !important;
+    border-color: rgba(74, 222, 128, 0.55) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28), 0 0 0 2px rgba(39, 174, 96, 0.2);
+}
+
+.manger-btn-create .manger-btn-plus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: rgba(39, 174, 96, 0.22);
+    color: #4ade80;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+/* Category Filter Dropdown Button */
+.manger-toolbar .manger-btn-filter,
+.manger-toolbar .dropdown:hover .manger-btn-filter {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px !important;
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #e2e8f0 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 8px !important;
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none !important;
+}
+
+.manger-toolbar .manger-btn-filter:hover,
+.manger-toolbar .manger-btn-filter:focus-visible,
+.manger-toolbar .manger-btn-filter.show,
+.manger-toolbar .manger-btn-filter[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.13) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #ffffff !important;
+}
+
+.manger-toolbar .manger-btn-filter.is-filtered {
+    background: rgba(82, 186, 255, 0.14) !important;
+    border-color: rgba(82, 186, 255, 0.48) !important;
+    color: #ffffff !important;
+}
+
+.manger-btn-filter .manger-filter-icon {
+    font-size: 12.5px;
+    color: #94a3b8;
+}
+
+.manger-btn-filter.is-filtered .manger-filter-icon {
+    color: #52baff;
+}
+
+.manger-btn-filter .manger-filter-prefix {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+.manger-btn-filter .manger-filter-value {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.manger-toolbar .manger-chevron {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-left: 2px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.manger-toolbar .dropdown-toggle.show .manger-chevron,
+.manger-toolbar .dropdown-toggle[aria-expanded="true"] .manger-chevron {
+    transform: rotate(180deg);
+    color: #ffffff;
+}
+
+/* Quick Clear Filter Pill */
+.manger-filter-clear {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #cbd5e1 !important;
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: none !important;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.manger-filter-clear:hover {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(248, 113, 113, 0.45);
+    color: #ffffff !important;
+}
+
+/* 3. Floating Dropdown Menu — Overrides bootstrap.css `.dropdown-menu.show { display: contents; }` */
+@keyframes mangerDropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.manger-toolbar .dropdown-menu.manger-dropdown-menu {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    z-index: 1060 !important;
+    float: none !important;
+    display: none !important;
+    min-width: 260px !important;
+    max-width: calc(100vw - 2rem);
+    margin: 0 !important;
+    padding: 7px !important;
+    list-style: none !important;
+    background-color: #ffffff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 38px rgba(15, 23, 42, 0.3), 0 4px 12px rgba(15, 23, 42, 0.12) !important;
+}
+
+.manger-toolbar .dropdown-menu.manger-category-menu {
+    min-width: 215px !important;
+}
+
+.manger-toolbar .dropdown-menu.manger-dropdown-menu.show {
+    display: block !important;
+    animation: mangerDropdownFadeIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.manger-dropdown-menu .manger-menu-label {
+    padding: 6px 10px 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #64748b;
+    user-select: none;
+}
+
+.manger-dropdown-menu .manger-menu-divider {
+    height: 1px;
+    margin: 6px 4px !important;
+    background-color: #e2e8f0 !important;
+    border: 0 !important;
+}
+
+.manger-dropdown-menu > li > a.manger-dropdown-item,
+.manger-dropdown-menu .manger-dropdown-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px;
+    width: 100%;
+    padding: 7px 10px !important;
+    border-radius: 8px !important;
+    background-color: transparent !important;
+    color: #1e293b !important;
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+    line-height: 1.35 !important;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.manger-dropdown-menu > li > a.manger-dropdown-item:hover,
+.manger-dropdown-menu > li > a.manger-dropdown-item:focus,
+.manger-dropdown-menu .manger-dropdown-item:hover,
+.manger-dropdown-menu .manger-dropdown-item:focus {
+    background-color: #f1f5f9 !important;
+    color: #0d5487 !important;
+}
+
+.manger-dropdown-item .manger-item-main {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.manger-dropdown-item .manger-item-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background-color: #f1f5f9;
+    color: #0d5487;
+    font-size: 12.5px;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.manger-dropdown-item .manger-item-icon i,
+.manger-dropdown-item .manger-item-trailing i {
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+.manger-dropdown-item:hover .manger-item-icon {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+.manger-dropdown-item .manger-item-trailing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+    font-size: 11.5px;
+    flex-shrink: 0;
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.manger-dropdown-item:hover .manger-item-trailing {
+    color: #0d5487;
+    transform: translateX(1px);
+}
+
+/* Active item inside Category Filter menu */
+.manger-dropdown-menu > li > a.manger-dropdown-item.active,
+.manger-dropdown-menu .manger-dropdown-item.active {
+    background-color: #ecfdf5 !important;
+    color: #15803d !important;
+    font-weight: 600 !important;
+}
+
+.manger-dropdown-item.active .manger-item-icon {
+    background-color: #d1fae5;
+    color: #15803d;
+}
+
+.manger-dropdown-item.active .manger-item-trailing {
+    color: #16a34a;
+}
+
+/* Responsive adjustments */
+@media (max-width: 575.98px) {
+    .manger-segmented-filter {
+        width: 100%;
+    }
+
+    .manger-filter-tab {
+        flex: 1 1 0;
+        padding: 8px 12px !important;
+    }
+
+    .card-header.manger-card-header {
+        padding: 0.9rem 1rem !important;
+    }
+}
+
+/* 4. Dashboard Tables & DataTables Controls Polish */
+#myTable,
+#myTable2 {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+#myTable th,
+#myTable td,
+#myTable2 th,
+#myTable2 td {
+    border-color: rgba(255, 255, 255, 0.08) !important;
+    vertical-align: middle !important;
+}
+
+#myTable2 tbody tr,
+#myTable2 tbody td {
+    color: #e2e8f0 !important;
+}
+
+.dataTables_wrapper .dataTables_length label,
+.dataTables_wrapper .dataTables_filter label,
+.dataTables_wrapper .dataTables_info {
+    color: #cbd5e1 !important;
+    font-size: 13.5px;
+}
+
+.dataTables_wrapper .dataTables_length select,
+.dataTables_wrapper .dataTables_filter input {
+    background-color: #424b65 !important;
+    color: #f1f5f9 !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-radius: 6px !important;
+    padding: 5px 10px !important;
+    min-height: 36px;
+}
+
+.dataTables_wrapper .dataTables_filter input:focus,
+.dataTables_wrapper .dataTables_length select:focus {
+    border-color: #4eceb2 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(78, 206, 178, 0.2) !important;
+}
