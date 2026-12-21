@@ -1,9 +1,18 @@
 ﻿@model ProductVM
-<head>
-    @{
-        ViewBag.Title = "Products";
-    }
-</head>
+@{
+    ViewBag.Title = "Products";
+    var rawProducts = Model?.products ?? new List<Product>();
+    var displayedProducts = rawProducts
+        .Where(p => p.Category == Category.Songs
+                 || p.Category == Category.Software
+                 || p.Category == Category.Books
+                 || p.Category == Category.CartoonSeries)
+        .ToList();
+    var songsCount = displayedProducts.Count(p => p.Category == Category.Songs);
+    var softwareCount = displayedProducts.Count(p => p.Category == Category.Software);
+    var booksCount = displayedProducts.Count(p => p.Category == Category.Books);
+    var cartoonCount = displayedProducts.Count(p => p.Category == Category.CartoonSeries);
+}
 <div id="wrapper">
     <section class="bg-success promo">
         <div class="container">
@@ -12,14 +21,84 @@
     </section>
 
     <section>
-        <div class="container">
-            <div class="row">
+        <div class="container bk-theme-green" data-bk-catalog data-label-singular="product" data-label-plural="products">
+            <div class="bk-catalog-toolbar">
+                <ul class="bk-category-tabs" role="tablist">
+                    <li role="presentation">
+                        <button type="button" class="bk-category-tab active" role="tab" aria-selected="true" data-bk-category-tab="all">
+                            <i class="fa fa-th-large"></i>
+                            <span>All</span>
+                            <span class="bk-tab-count">@displayedProducts.Count</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" class="bk-category-tab" role="tab" aria-selected="false" data-bk-category-tab="Songs">
+                            <i class="fa fa-music"></i>
+                            <span>Songs</span>
+                            <span class="bk-tab-count">@songsCount</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" class="bk-category-tab" role="tab" aria-selected="false" data-bk-category-tab="Software">
+                            <i class="fa fa-mobile-phone"></i>
+                            <span>Software</span>
+                            <span class="bk-tab-count">@softwareCount</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" class="bk-category-tab" role="tab" aria-selected="false" data-bk-category-tab="Books">
+                            <i class="fa fa-book"></i>
+                            <span>Books</span>
+                            <span class="bk-tab-count">@booksCount</span>
+                        </button>
+                    </li>
+                    <li role="presentation">
+                        <button type="button" class="bk-category-tab" role="tab" aria-selected="false" data-bk-category-tab="CartoonSeries">
+                            <i class="fa fa-film"></i>
+                            <span>Cartoon Series</span>
+                            <span class="bk-tab-count">@cartoonCount</span>
+                        </button>
+                    </li>
+                </ul>
 
-                @foreach (var p in Model.products)
+                <div class="bk-search-row">
+                    <div class="bk-search-box">
+                        <i class="fa fa-search bk-search-icon"></i>
+                        <input type="text"
+                               class="bk-search-input"
+                               data-bk-search-input
+                               placeholder="Search products by title, category, audience, or description..."
+                               aria-label="Search products" />
+                        <button type="button"
+                                class="bk-search-clear"
+                                data-bk-search-clear
+                                title="Clear search"
+                                aria-label="Clear search">
+                            <i class="fa fa-times-circle"></i>
+                        </button>
+                    </div>
+                    <span class="bk-results-meta" data-bk-results-count>
+                        @displayedProducts.Count @(displayedProducts.Count == 1 ? "product" : "products")
+                    </span>
+                </div>
+            </div>
+
+            <div class="bk-no-results" data-bk-no-results>
+                <i class="fa fa-search-minus bk-no-results-icon"></i>
+                <h4>No matching products found</h4>
+                <p>Try adjusting your search keywords or switching category filters.</p>
+                <button type="button" class="bk-reset-btn" data-bk-search-reset>Reset Filters</button>
+            </div>
+
+            <div class="row">
+                @foreach (var p in rawProducts)
                 {
                     @if (p.Category.ToString() == "Songs")
                     {
-                        <div class="post post-md no-border col-md-6">
+                        <div class="post post-md no-border col-md-6"
+                             data-bk-item
+                             data-category="Songs"
+                             data-search="@p.Title Song Songs @p.SubCategory @p.TargetAudince @p.ShortDescription @p.Author">
                             <div class="col-12">
                                 <div class="post-thumbnail">
                                     <a asp-controller="Products" asp-action="details" asp-route-id="@p.Id"><img src="@p.SmallImage" loading="lazy" alt=""></a>
@@ -43,7 +122,7 @@
                                 {
                                     <a style="background-color: #f6a500" href="@p.VideoE" class="btn btn-warning btn-shadow"> Eastern Syriac</a>
                                 }
-                                @if (p.VideoE != null) 
+                                @if (p.VideoE != null)
                                 {
                                     <a style="background-color: #0d5487" href="@p.VideoW" class="btn btn-primary btn-shadow"> Western  Syriac</a>
                                 }
@@ -52,7 +131,10 @@
                     }
                     @if (p.Category.ToString() == "Software")
                     {
-                        <div class="post post-md no-border col-md-6">
+                        <div class="post post-md no-border col-md-6"
+                             data-bk-item
+                             data-category="Software"
+                             data-search="@p.Title App Software @p.SubCategory @p.TargetAudince @p.ShortDescription @p.Author">
                             <div class="col-12">
                                 <div class="post-thumbnail">
                                     <a asp-controller="Products" asp-action="details" asp-route-id="@p.Id"><img src="@p.SmallImage" loading="lazy" alt=""></a>
@@ -86,13 +168,14 @@
                                 }
                             </div>
                         </div>
-
                     }
                     @if (p.Category.ToString() == "Books")
                     {
-                        <div class="post post-md no-border col-md-6">
+                        <div class="post post-md no-border col-md-6"
+                             data-bk-item
+                             data-category="Books"
+                             data-search="@p.Title Book Books @p.SubCategory @p.TargetAudince @p.ShortDescription @p.Author">
                             <div class="col-12">
-
                                 <div class="post-thumbnail">
                                     <a asp-controller="Products" asp-action="details" asp-route-id="@p.Id"><img src="@p.SmallImage" loading="lazy" alt=""></a>
                                     <div class="post-caption" style="background-color:darkgray">Book</div>
@@ -113,11 +196,13 @@
                                 <a style="background-color:#32a6de" asp-controller="Products" asp-action="details" asp-route-id="@p.Id" class="btn btn-info btn-shadow">Info</a>
                             </div>
                         </div>
-
                     }
                     @if (p.Category.ToString() == "CartoonSeries")
                     {
-                        <div class="post post-md no-border col-md-6">
+                        <div class="post post-md no-border col-md-6"
+                             data-bk-item
+                             data-category="CartoonSeries"
+                             data-search="@p.Title Cartoon Series @p.SubCategory @p.TargetAudince @p.ShortDescription @p.Author">
                             <div class="col-12">
                                 <div class="post-thumbnail">
                                     <a asp-controller="Products" asp-action="details" asp-route-id="@p.Id"><img src="@p.SmallImage" loading="lazy" alt=""></a>
@@ -147,12 +232,13 @@
                                 }
                             </div>
                         </div>
-
                     }
                 }
-
-
             </div>
         </div>
     </section>
 </div>
+
+@section scripts {
+    <script src="~/js/catalog-search.js" asp-append-version="true"></script>
+}

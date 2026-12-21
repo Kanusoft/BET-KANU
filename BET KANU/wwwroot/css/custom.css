@@ -1424,3 +1424,241 @@ footer ul.list-unstyled li a:hover {
         margin-top: 15px !important;
     }
 }
+
+
+/* ==========================================================================
+   Catalog Search & Category Filter Toolbar (Software, Books, Products)
+   ========================================================================== */
+.bk-catalog-toolbar {
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    padding: 14px 18px;
+    margin-bottom: 28px;
+}
+
+.bk-category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #f1f5f9;
+    padding: 5px;
+    border-radius: 10px;
+    list-style: none;
+    margin: 0 0 14px 0;
+}
+
+.bk-category-tab {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-weight: 600;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    flex: 1 1 auto;
+    outline: none !important;
+    white-space: nowrap;
+}
+
+.bk-category-tab:hover {
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.bk-category-tab.active {
+    background: #ffffff;
+    color: #0d5487;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    font-weight: 700;
+}
+
+.bk-category-tab .bk-tab-count {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #e2e8f0;
+    color: #334155;
+    transition: all 0.2s ease;
+}
+
+.bk-category-tab.active .bk-tab-count {
+    background: #0d5487;
+    color: #ffffff;
+}
+
+.bk-theme-green .bk-category-tab.active {
+    color: #1e7e34;
+}
+
+.bk-theme-green .bk-category-tab.active .bk-tab-count {
+    background: #28a745;
+    color: #ffffff;
+}
+
+.bk-search-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.bk-search-box {
+    position: relative;
+    flex: 1 1 260px;
+}
+
+.bk-search-box i.bk-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+.bk-search-input {
+    width: 100%;
+    height: 42px;
+    padding: 9px 38px 9px 40px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    font-size: 14px;
+    color: #1e293b;
+    background: #f8fafc;
+    transition: all 0.2s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.bk-search-input::placeholder {
+    color: #94a3b8;
+}
+
+.bk-search-input:focus {
+    background: #ffffff;
+    border-color: #0d5487;
+    box-shadow: 0 0 0 3px rgba(13, 84, 135, 0.14);
+}
+
+.bk-theme-orange .bk-search-input:focus {
+    border-color: #f6a500;
+    box-shadow: 0 0 0 3px rgba(246, 165, 0, 0.18);
+}
+
+.bk-theme-grey .bk-search-input:focus {
+    border-color: #64748b;
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.16);
+}
+
+.bk-theme-green .bk-search-input:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.16);
+}
+
+.bk-search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    display: none;
+    padding: 4px 6px;
+    font-size: 15px;
+    line-height: 1;
+    transition: color 0.15s ease;
+}
+
+.bk-search-clear:hover {
+    color: #ef4444;
+}
+
+.bk-results-meta {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    background: #f1f5f9;
+    border-radius: 20px;
+    padding: 7px 14px;
+    white-space: nowrap;
+}
+
+.bk-search-hidden {
+    display: none !important;
+}
+
+.bk-no-results {
+    display: none;
+    text-align: center;
+    padding: 44px 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+    margin: 10px 0 30px 0;
+    width: 100%;
+}
+
+.bk-no-results i.bk-no-results-icon {
+    font-size: 38px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+    display: block;
+}
+
+.bk-no-results h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+.bk-no-results p {
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 16px;
+}
+
+.bk-no-results .bk-reset-btn {
+    background: #0d5487;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.bk-no-results .bk-reset-btn:hover {
+    background: #093d63;
+}
+
+@media (max-width: 767.98px) {
+    .bk-catalog-toolbar {
+        padding: 12px 14px;
+        margin-bottom: 20px;
+    }
+    .bk-category-tab {
+        font-size: 12.5px;
+        padding: 7px 10px;
+    }
+    .bk-results-meta {
+        width: 100%;
+        text-align: center;
+    }
+}

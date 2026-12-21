@@ -1,11 +1,8 @@
 ﻿@model ProductVM
-<head>
-    @{
-        ViewBag.Title = "Publishing";
-    }
-
-
-</head>
+@{
+    ViewBag.Title = "Publishing";
+    var bookItems = Model?.products ?? new List<Product>();
+}
 <div id="wrapper">
     <section class="bg-grey-500 promo">
         <div class="container">
@@ -13,23 +10,54 @@
         </div>
     </section>
     <section>
-        <div class="container">
+        <div class="container bk-theme-grey" data-bk-catalog data-label-singular="book" data-label-plural="books">
+            <div class="bk-catalog-toolbar">
+                <div class="bk-search-row">
+                    <div class="bk-search-box">
+                        <i class="fa fa-search bk-search-icon"></i>
+                        <input type="text"
+                               class="bk-search-input"
+                               data-bk-search-input
+                               placeholder="Search books by title, category, or description..."
+                               aria-label="Search books" />
+                        <button type="button"
+                                class="bk-search-clear"
+                                data-bk-search-clear
+                                title="Clear search"
+                                aria-label="Clear search">
+                            <i class="fa fa-times-circle"></i>
+                        </button>
+                    </div>
+                    <span class="bk-results-meta" data-bk-results-count>
+                        @bookItems.Count @(bookItems.Count == 1 ? "book" : "books")
+                    </span>
+                </div>
+            </div>
+
+            <div class="bk-no-results" data-bk-no-results>
+                <i class="fa fa-search-minus bk-no-results-icon"></i>
+                <h4>No matching books found</h4>
+                <p>Try searching with different keywords or clear the search filter.</p>
+                <button type="button" class="bk-reset-btn" data-bk-search-reset>Clear Search</button>
+            </div>
+
             <div class="row">
-
-
-                @foreach (var b in Model.products)
+                @foreach (var b in bookItems)
                 {
-                    <div class="post post-md no-border col-md-6">
+                    <div class="post post-md no-border col-md-6"
+                         data-bk-item
+                         data-category="Books"
+                         data-search="@b.Title @b.Category @b.SubCategory @b.ShortDescription @b.Author">
                         <div class="col-12">
                             <div class="post-thumbnail">
-                                <a asp-controller="Products" asp-action="details" asp-route-id="@b.Id" ><img src="@b.SmallImage" alt=""></a>
+                                <a asp-controller="Products" asp-action="details" asp-route-id="@b.Id"><img src="@b.SmallImage" loading="lazy" alt=""></a>
                                 <div class="post-caption" style="background-color:darkgray">@b.Category</div>
                             </div>
                         </div>
                         <div class="col-12">
                             <div class="post-header">
                                 <div class="post-title">
-                                    <h4><a asp-controller ="Products" asp-action="details" asp-route-id="@b.Id">@b.Title</a></h4>
+                                    <h4><a asp-controller="Products" asp-action="details" asp-route-id="@b.Id">@b.Title</a></h4>
                                     <ul class="post-meta">
                                         <li><i class="fa fa-book"></i> @b.Category</li>
                                         <li><i class="fa fa-info"></i> @b.SubCategory </li>
@@ -41,7 +69,6 @@
                             </p>
                             <a asp-controller="Products" asp-action="details" asp-route-id="@b.Id" class="btn btn-info btn-shadow">Info</a>
                         </div>
-
                     </div>
                 }
             </div>
@@ -49,5 +76,6 @@
     </section>
 </div>
 
-
-
+@section scripts {
+    <script src="~/js/catalog-search.js" asp-append-version="true"></script>
+}

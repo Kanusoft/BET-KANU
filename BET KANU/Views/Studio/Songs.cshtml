@@ -1,11 +1,8 @@
 ﻿@model ProductVM
-<head>
-    @{
-        ViewBag.Title = "Songs";
-    }
-
-
-</head>
+@{
+    ViewBag.Title = "Songs";
+    var songItems = Model?.products ?? new List<Product>();
+}
 <div id="wrapper">
     <section class="bg-success promo">
         <div class="container">
@@ -13,13 +10,46 @@
         </div>
     </section>
     <section>
-        <div class="container">
+        <div class="container bk-theme-green" data-bk-catalog data-label-singular="song" data-label-plural="songs">
+            <div class="bk-catalog-toolbar">
+                <div class="bk-search-row">
+                    <div class="bk-search-box">
+                        <i class="fa fa-search bk-search-icon"></i>
+                        <input type="text"
+                               class="bk-search-input"
+                               data-bk-search-input
+                               placeholder="Search songs by title, audience, or description..."
+                               aria-label="Search songs" />
+                        <button type="button"
+                                class="bk-search-clear"
+                                data-bk-search-clear
+                                title="Clear search"
+                                aria-label="Clear search">
+                            <i class="fa fa-times-circle"></i>
+                        </button>
+                    </div>
+                    <span class="bk-results-meta" data-bk-results-count>
+                        @songItems.Count @(songItems.Count == 1 ? "song" : "songs")
+                    </span>
+                </div>
+            </div>
+
+            <div class="bk-no-results" data-bk-no-results>
+                <i class="fa fa-search-minus bk-no-results-icon"></i>
+                <h4>No matching songs found</h4>
+                <p>Try searching with different keywords or clear the search filter.</p>
+                <button type="button" class="bk-reset-btn" data-bk-search-reset>Clear Search</button>
+            </div>
+
             <div class="row">
-                @if (Model.products != null && Model.products.Count > 0)
+                @if (songItems.Count > 0)
                 {
-                    @foreach (var s in Model.products)
+                    @foreach (var s in songItems)
                     {
-                        <div class="post post-md no-border col-md-6">
+                        <div class="post post-md no-border col-md-6"
+                             data-bk-item
+                             data-category="Songs"
+                             data-search="@s.Title @s.Category @s.SubCategory @s.TargetAudince @s.ShortDescription @s.Author">
                             <div class="col-12">
                                 <div class="post-thumbnail">
                                     <a asp-controller="Products" asp-action="details" asp-route-id="@s.Id"><img src="@s.SmallImage" loading="lazy" alt=""></a>
@@ -50,3 +80,7 @@
         </div>
     </section>
 </div>
+
+@section scripts {
+    <script src="~/js/catalog-search.js" asp-append-version="true"></script>
+}
